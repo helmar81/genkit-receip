@@ -1,9 +1,8 @@
-import { GEMINI_API_KEY } from '$app/env/private';
 import { googleAI } from '@genkit-ai/google-genai';
 import { genkit, z } from 'genkit';
 
 const ai = genkit({
-  plugins: [googleAI({ apiKey: GEMINI_API_KEY })],
+  plugins: [googleAI({ apiKey: process.env.GEMINI_API_KEY })],
 });
 
 const getIngredientsOnSale = ai.defineTool(

@@ -8,6 +8,13 @@ node_modules
 .cloudflare
 /.svelte-kit
 /build
+/.firebase
+/functions/server
+/functions/.env
+/functions/.npmrc
+/functions/package-lock.json
+firebase-debug.log
+firebase-debug.*.log
 
 # OS
 .DS_Store

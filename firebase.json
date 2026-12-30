@@ -1,0 +1,37 @@
+{
+  "hosting": {
+    "public": ".svelte-kit/output/client",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "function": {
+          "functionId": "ssrchefbea",
+          "region": "europe-west1"
+        }
+      }
+    ],
+    "predeploy": [
+      "npm run build:firebase"
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ],
+      "predeploy": [
+        "npm run build:firebase"
+      ]
+    }
+  ]
+}

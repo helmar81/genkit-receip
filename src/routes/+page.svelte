@@ -5,7 +5,7 @@
     BargainChefInput,
     PartialRecipe,
     Recipe,
-  } from '#lib/server/genkit/bargainChefFlow.ts';
+  } from '../lib/server/genkit/bargainChefFlow.ts';
 
   // API route where your bargainChefFlow is served.
   const FLOW_URL = '/api/bargainChefFlow';
@@ -168,8 +168,9 @@
   }
 </script>
 
-<main>
-  <h1>Bargain Chef</h1>
+<div class="page">
+  <main>
+    <h1> Your Chef</h1>
   <p class="tagline">Tell me what you feel like eating and I'll suggest a recipe built around today's grocery deals.</p>
 
   <form class="prompt" onsubmit={(e) => { e.preventDefault(); generateRecipe(); }}>
@@ -184,6 +185,19 @@
       {isStreaming ? 'Cooking…' : 'Suggest a recipe'}
     </button>
   </form>
+
+  <div class="video-container">
+  <!-- svelte-ignore a11y_media_has_caption -->
+  <video 
+    src="./chicken-curry.mp4" 
+    controls 
+    preload="metadata" 
+    playsinline 
+    
+    aria-label="Chef Bea cooking a Filipino chicken curry dish">
+    
+  </video>
+</div>
 
   {#if errorMessage}
     <p class="error" role="alert">{errorMessage}</p>
@@ -266,11 +280,28 @@
       </ul>
     </section>
   {/if}
-</main>
+  </main>
 
+  <footer class="footer">
+    <p class="technology-credit">Created with SvelteKit and deployed on Google Firebase</p>
 
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/privacy">Privacy Policy</a>
+    </nav>
 
-
+    <p class="creator-credit">
+      © {new Date().getFullYear()} | Built by
+      <a
+        href="https://uspekhi.web.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit USPEKHI Web Development"
+      >
+        USPEKHI
+      </a>
+    </p>
+  </footer>
+</div>
 
 <style>
   :global(body) {
@@ -278,21 +309,54 @@
       -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
       Arial, sans-serif;
     color: #1a1a1a;
-    background: #fafafa;
     min-height: 100vh;
     margin: 0;
+    background:
+      radial-gradient(
+        circle at 12% 8%,
+        rgba(223, 239, 243, 0.12),
+        transparent 32rem
+      ),
+      radial-gradient(
+        circle at 90% 88%,
+        rgba(217, 225, 238, 0.14),
+        transparent 35rem
+      ),
+      linear-gradient(135deg, #aaa3c8 0%, #d5d7de 48%, #c0c6ce 100%);
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
 
   main {
+    flex: 1;
+    width: 100%;
     max-width: 640px;
     margin: 0 auto;
-    padding: 3rem 1.5rem;
+    padding: 3rem 1.5rem 2rem;
+    box-sizing: border-box;
   }
 
   h1 {
     font-size: 2rem;
     margin: 0 0 0.25rem;
     letter-spacing: -0.01em;
+  }
+
+   video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+  p {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+    color:#f1f1f1
   }
 
   .tagline {
@@ -511,6 +575,50 @@
     border-radius: 999px;
   }
 
+  .footer {
+    width: min(100% - 3rem, 640px);
+    margin: 0 auto;
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid rgba(26, 26, 26, 0.12);
+    color: #444;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .footer p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .footer .technology-credit {
+    color: #555555;
+    font-size: 0.8rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 1rem;
+    margin: 0.65rem 0;
+  }
+
+  .footer a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer a:hover {
+    color: #1e3a8a;
+  }
+
+  .footer .creator-credit {
+    font-size: 0.85rem;
+  }
+
   @media (max-width: 480px) {
     .prompt {
       flex-direction: column;
@@ -520,6 +628,9 @@
     }
     .article-header {
       flex-direction: column;
+    }
+    .footer {
+      padding: 1.25rem 0 1.75rem;
     }
   }
 </style>
